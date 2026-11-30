@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictée 2 - First Semester</title>
+<style>
+:root{--ink:#14213d;--muted:#5b6785;--line:#dde3f1;--bg:#f3f6fc;--blue:#2a58d8;--blue2:#1f44ad;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:640px}
+.hero{background:linear-gradient(120deg,#0d1b45,#14286b 55%,#3b6cf0);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+.hero small{letter-spacing:2px;color:#b9c6ee;font-size:11px}
+.hero h1{margin:6px 0 2px;font-size:24px}
+.hero p{margin:0;color:#dbe4ff;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(20,33,61,.08)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+button{font:inherit;cursor:pointer}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-weight:700;font-size:16px;width:100%;margin-top:18px}
+.primary:hover{background:var(--blue2)}.primary:disabled{background:#9db2ee;cursor:not-allowed}
+.note{background:#fff6df;border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:13px;margin-top:16px;line-height:1.5}
+.err{color:var(--bad);font-size:13px;margin-top:10px;min-height:18px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:600;font-size:14px}
+.timer{background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 1px 4px rgba(20,33,61,.1);font-variant-numeric:tabular-nums}
+.timer.low{background:#fee2e2;color:var(--bad)}
+.prog{height:6px;background:#dde3f1;border-radius:4px;overflow:hidden;margin-bottom:14px}.prog i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.q-title{font-size:15px;color:var(--muted);margin:0 0 14px;text-align:center}
+.speak{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700}
+.speak svg{width:24px;height:24px;fill:#fff}
+.opts{display:grid;gap:10px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:15px;font-size:19px;font-weight:600;text-align:center;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.sel{border-color:var(--blue);background:#e8eefd}
+.tray{min-height:62px;border:2px dashed #b9c6ee;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f8faff}
+.tray .end{font-size:20px;font-weight:700;color:var(--muted)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center;min-height:50px}
+.chip{background:#fff;border:2px solid var(--blue);color:var(--blue2);border-radius:10px;padding:10px 14px;font-size:19px;font-weight:600}
+.tray .chip{background:var(--blue);color:#fff}
+.chip.used{visibility:hidden}
+.reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;margin-top:10px}
+.score{text-align:center;padding:6px 0 14px}.score b{font-size:48px;display:block}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}.pill.bad{background:#fee2e2;color:#991b1b}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.rev .t{font-weight:700}.rev .g{color:var(--muted);font-size:13px;margin-top:3px}
+.hidden{display:none}
+textarea{width:100%;font:13px ui-monospace,Menlo,monospace;padding:10px;border:1.5px solid var(--line);border-radius:10px;min-height:90px}
+.secondary{background:#fff;color:var(--blue2);border:2px solid var(--blue);border-radius:12px;padding:11px 16px;font-weight:700;width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><small>DÉPARTEMENT FRANÇAIS</small><h1>Dictée 2 - First Semester</h1><p>Listen carefully, then answer. You have 10 minutes.</p></div>
+
+  <!-- START -->
+  <div id="start" class="card">
+    <label for="name">Student name</label><input id="name" autocomplete="off" maxlength="80">
+    <label for="cls">Class</label><input id="cls" autocomplete="off" maxlength="30" placeholder="e.g. 4-3">
+    <label for="school">School / Branch</label><input id="school" autocomplete="off" maxlength="80">
+    <label for="grade">Grade</label>
+    <select id="grade"><option value="">Choose your grade…</option></select>
+    <div class="note">⏱ The test lasts <b>10 minutes</b> and starts as soon as you press Start. Turn your sound on. You can listen to each word as many times as you need.</div>
+    <div class="err" id="startErr"></div>
+    <button class="primary" id="startBtn">Start the test</button>
+  </div>
+
+  <!-- TEST -->
+  <div id="test" class="hidden">
+    <div class="bar"><span id="qcount"></span><span class="timer" id="timer">10:00</span></div>
+    <div class="prog"><i id="progbar"></i></div>
+    <div class="card">
+      <p class="q-title" id="qtitle"></p>
+      <button class="speak" id="speakBtn" type="button"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>Listen</span></button>
+      <div id="choose" class="opts"></div>
+      <div id="order" class="hidden">
+        <div class="tray" id="tray"></div>
+        <div class="bank" id="bank"></div>
+        <div style="text-align:center"><button class="reset" id="resetOrder" type="button">Clear my answer</button></div>
+      </div>
+      <button class="primary" id="nextBtn" disabled>Next</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hidden card">
+    <div class="score"><b id="scoreTxt"></b><span id="scoreNote"></span></div>
+    <div id="saveStatus" class="note"></div>
+    <div id="fallback" class="hidden">
+      <label>Copy this text and send it to your teacher:</label>
+      <textarea id="codeBox" readonly></textarea>
+      <button class="secondary" id="copyBtn" type="button">Copy</button>
+    </div>
+    <h3 style="margin:18px 0 4px">Your answers</h3>
+    <div id="review"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const DATA = {
+  1:{mode:"choose",items:["Girafe","Jaune","Rose","Orange"]},
+  2:{mode:"choose",items:["Gomme","Livre","Crayon","Trousse"]},
+  3:{mode:"choose",items:["Les sciences","L’anglais","L’arabe","Les maths"]},
+  4:{mode:"order",items:["Il a neuf ans.","J’ai dix ans.","Tu as six ans.","Elle a huit ans."]},
+  5:{mode:"choose",items:["Un copain","Une copine","J’ai","Tu as","Il/elle a"]},
+  6:{mode:"order",items:["J’ai un pantalon noir.","Il a douze ans.","Nous sommes dans le jardin.","Je m’appelle Ali."]},
+  7:{mode:"order",items:["Il habite à Paris.","Les parents vont en France.","La terre est ronde.","Moi aussi, j’aime le chocolat.","Nous sommes dans la cour."]},
+  8:{mode:"order",items:["Nous commençons notre examen.","Vous avez de la chance.","Il se douche tous les soirs.","Papa lit le journal.","Nous allons au restaurant."]}
+};
+const TOTAL_SECONDS = 10*60;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+for(let g=1; g<=8; g++){ const o=document.createElement("option"); o.value=g; o.textContent="Grade "+g; $("grade").appendChild(o); }
+
+/* ---------- speech ---------- */
+let claudeTts = null;
+function pickVoice(){
+  try{
+    const v=speechSynthesis.getVoices().filter(x=>/^fr[-_]FR/i.test(x.lang));   // standard French (France) only
+    if(!v.length) return null;
+    const score=x=>{ let n=0;
+      if(/natural|neural|online/i.test(x.name)) n+=6;
+      if(/google/i.test(x.name)) n+=4;
+      if(/denise|henri|vivienne|remy|am[ée]lie|thomas|audrey|marie/i.test(x.name)) n+=3;
+      if(!x.localService) n+=1;
+      if(/compact|espeak/i.test(x.name)) n-=5;
+      return n; };
+    return v.sort((a,b)=>score(b)-score(a))[0];
+  }catch(e){ return null; }
+}
+function speak(text){
+  // 1) Claude voice (clear, consistent) when the page can use it
+  if(claudeTts){
+    try{ claudeTts.speak(text,{language:"fr",rate:0.85}).catch(e=>{ if(e && (e.code==="not_granted"||e.code==="unavailable")) speakBrowser(text); }); return; }catch(e){}
+  }
+  speakBrowser(text);
+}
+function speakBrowser(text){
+  try{
+    if("speechSynthesis" in window && typeof SpeechSynthesisUtterance!=="undefined"){
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text); u.lang="fr-FR"; u.rate=0.82; u.pitch=1;
+      const v=pickVoice(); if(v){ u.voice=v; u.lang=v.lang; }
+      speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+try{ if("speechSynthesis" in window) speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
+
+/* ---------- state ---------- */
+let S = null; // session
+
+function buildQuestions(grade){
+  const cfg = DATA[grade];
+  return shuffle(cfg.items).map(text=>{
+    if(cfg.mode==="choose"){
+      const others = shuffle(cfg.items.filter(x=>x!==text)).slice(0,3);
+      return {type:"choose", text, options:shuffle(others.concat([text]))};
+    }
+    const end = /[.!?]$/.test(text) ? text.slice(-1) : "";
+    const words = (end ? text.slice(0,-1) : text).split(" ");
+    let bank = shuffle(words), tries=0;
+    while(bank.join(" ")===words.join(" ") && tries++<20) bank = shuffle(words);
+    return {type:"order", text, words, end, bank};
+  });
+}
+
+$("startBtn").onclick = () => {
+  const name=$("name").value.trim(), cls=$("cls").value.trim(), school=$("school").value.trim(), grade=$("grade").value;
+  if(!name||!cls||!school||!grade){ $("startErr").textContent="Please fill in your name, class, school and grade."; return; }
+  $("startErr").textContent="";
+  S = {name, cls, school, grade:+grade, qs:buildQuestions(+grade), i:0, answers:[], startedAt:Date.now(), replays:0, done:false};
+  S.mode = DATA[grade].mode;
+  $("start").classList.add("hidden"); $("test").classList.remove("hidden");
+  S.timer = setInterval(tick,500); tick();
+  showQuestion();
+};
+
+function tick(){
+  const left = Math.max(0, TOTAL_SECONDS - Math.floor((Date.now()-S.startedAt)/1000));
+  $("timer").textContent = String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+  $("timer").classList.toggle("low", left<=60);
+  if(left===0 && !S.done) finish("time");
+}
+
+let current = null; // working answer for the visible question
+function showQuestion(){
+  const q = S.qs[S.i]; S.replayQ = 0; $("nextBtn").disabled = true;
+  $("qcount").textContent = "Question "+(S.i+1)+" / "+S.qs.length;
+  $("progbar").style.width = (S.i/S.qs.length*100)+"%";
+  $("nextBtn").textContent = S.i===S.qs.length-1 ? "Finish" : "Next";
+  if(q.type==="choose"){
+    $("qtitle").textContent = "Listen, then choose the correct word.";
+    $("choose").classList.remove("hidden"); $("order").classList.add("hidden");
+    $("choose").innerHTML = ""; current = null;
+    q.options.forEach(opt=>{
+      const b=document.createElement("button"); b.type="button"; b.className="opt"; b.textContent=opt;
+      b.onclick=()=>{ current=opt; [...$("choose").children].forEach(c=>c.classList.toggle("sel",c===b)); $("nextBtn").disabled=false; };
+      $("choose").appendChild(b);
+    });
+  } else {
+    $("qtitle").textContent = "Listen, then put the words in the correct order.";
+    $("choose").classList.add("hidden"); $("order").classList.remove("hidden");
+    renderOrder(q, []);
+  }
+  setTimeout(()=>speak(q.text), 250);
+}
+
+let picked = [];
+function renderOrder(q, pickedIdx){
+  picked = pickedIdx;
+  const tray=$("tray"), bank=$("bank"); tray.innerHTML=""; bank.innerHTML="";
+  pickedIdx.forEach((bi,pos)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=q.bank[bi];
+    b.onclick=()=>renderOrder(q, pickedIdx.filter((_,p)=>p!==pos)); tray.appendChild(b);
+  });
+  if(q.end){ const e=document.createElement("span"); e.className="end"; e.textContent=q.end; tray.appendChild(e); }
+  q.bank.forEach((w,bi)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="chip"+(pickedIdx.includes(bi)?" used":""); b.textContent=w;
+    b.onclick=()=>renderOrder(q, pickedIdx.concat([bi])); bank.appendChild(b);
+  });
+  $("nextBtn").disabled = pickedIdx.length!==q.bank.length;
+}
+$("resetOrder").onclick = () => renderOrder(S.qs[S.i], []);
+$("speakBtn").onclick = () => { S.replays++; S.replayQ++; speak(S.qs[S.i].text); };
+
+function recordCurrent(){
+  const q=S.qs[S.i]; let given="", correct=q.text;
+  if(q.type==="choose"){ given=current||""; }
+  else { given = picked.map(i=>q.bank[i]).join(" ") + (picked.length&&q.end?q.end:""); }
+  S.answers.push({q:S.i+1, word:q.text, given, ok:given===correct, replays:S.replayQ});
+}
+$("nextBtn").onclick = () => {
+  recordCurrent();
+  if(S.i < S.qs.length-1){ S.i++; showQuestion(); } else finish("completed");
+};
+
+function finish(reason){
+  if(S.done) return; S.done=true; clearInterval(S.timer);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(reason==="time"){ // record the visible question if partly answered, mark the rest unanswered
+    const q=S.qs[S.i];
+    if(S.answers.length<=S.i){
+      let given="";
+      if(q.type==="choose") given=current||""; else if(picked.length===q.bank.length) given=picked.map(i=>q.bank[i]).join(" ")+q.end;
+      S.answers.push({q:S.i+1, word:q.text, given, ok:given===q.text, replays:S.replayQ});
+    }
+    for(let k=S.answers.length;k<S.qs.length;k++) S.answers.push({q:k+1, word:S.qs[k].text, given:"", ok:false, replays:0});
+  }
+  const score=S.answers.filter(a=>a.ok).length, total=S.qs.length;
+  const secs=Math.min(TOTAL_SECONDS, Math.round((Date.now()-S.startedAt)/1000));
+  S.record = {name:S.name, cls:S.cls, school:S.school, grade:S.grade, activity:S.mode==="choose"?"Listen & choose":"Listen & order",
+    score, total, seconds:secs, replays:S.replays, finishedBy:reason, answers:S.answers, submittedAt:new Date().toISOString()};
+  $("test").classList.add("hidden"); $("result").classList.remove("hidden");
+  $("scoreTxt").textContent = score+" / "+total;
+  const pct=score/total, pill=document.createElement("span");
+  pill.className="pill "+(pct>=.8?"ok":pct>=.5?"warn":"bad");
+  pill.textContent = reason==="time" ? "Time is up" : (pct>=.8?"Très bien !":pct>=.5?"Bien, continue !":"Keep practising !");
+  $("scoreNote").appendChild(pill);
+  const rv=$("review");
+  S.answers.forEach(a=>{
+    const d=document.createElement("div"); d.className="rev";
+    const t=document.createElement("div"); t.className="t"; t.textContent=(a.ok?"✅ ":"❌ ")+a.word;
+    const g=document.createElement("div"); g.className="g"; g.textContent="Your answer: "+(a.given||"(no answer)");
+    d.appendChild(t); if(!a.ok) d.appendChild(g); rv.appendChild(d);
+  });
+  save();
+}
+
+/* ---------- saving ---------- */
+function codeText(){
+  const r=S.record;
+  return ["Dictée 2 - First Semester","Name: "+r.name,"Class: "+r.cls,"School: "+r.school,"Grade: "+r.grade,"Score: "+r.score+"/"+r.total,
+    "Time: "+r.seconds+"s","Date: "+r.submittedAt].join("\n");
+}
+// >>> Paste your Google Apps Script web-app URL here (see setup steps). <<<
+const SHEET_URL = window.DICTEE_SHEET_URL || "";
+async function save(){
+  const st=$("saveStatus");
+  st.textContent="Saving your result…";
+  try{
+    if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL)) throw new Error("not configured");
+    const r=S.record;
+    const flat={submittedAt:r.submittedAt,name:r.name,cls:r.cls,school:r.school,grade:r.grade,activity:r.activity,score:r.score,total:r.total,
+      seconds:r.seconds,replays:r.replays,finishedBy:r.finishedBy,
+      details:r.answers.map(a=>a.q+") "+a.word+" => "+(a.given||"(none)")+" "+(a.ok?"OK":"X")).join(" | ")};
+    await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(flat)});
+    st.textContent="✅ Your result was sent to your teacher. Well done!";
+  }catch(e){
+    st.textContent="⚠️ We could not send your result automatically. Please copy the text below and send it to your teacher.";
+    $("fallback").classList.remove("hidden"); $("codeBox").value=codeText();
+  }
+}
+$("copyBtn").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("codeBox").value); $("copyBtn").textContent="Copied ✓"; }
+  catch(e){ $("codeBox").select(); $("copyBtn").textContent="Select & copy the text manually"; }
+};
+</script>
+</body>
+</html>
