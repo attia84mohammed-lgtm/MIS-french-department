@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dictée 2 - First Semester</title>
+<title>Dictée 2</title>
 <style>
 :root{--ink:#14213d;--muted:#5b6785;--line:#dde3f1;--bg:#f3f6fc;--blue:#2a58d8;--blue2:#1f44ad;--ok:#16a34a;--bad:#dc2626;--warn:#f59e0b}
 *{box-sizing:border-box}
@@ -53,7 +53,7 @@ textarea{width:100%;font:13px ui-monospace,Menlo,monospace;padding:10px;border:1
 </head>
 <body>
 <div class="wrap">
-  <div class="hero"><small>DÉPARTEMENT FRANÇAIS</small><h1>Dictée 2 - First Semester</h1><p>Listen carefully, then answer. You have 15 minutes.</p></div>
+  <div class="hero"><small>DÉPARTEMENT FRANÇAIS</small><h1>Dictée 2</h1><p>Listen carefully, then answer. You have 15 minutes.</p></div>
 
   <!-- START -->
   <div id="start" class="card">
@@ -275,7 +275,7 @@ function finish(reason){
 /* ---------- saving ---------- */
 function codeText(){
   const r=S.record;
-  return ["Dictée 2 - First Semester","Name: "+r.name,"Class: "+r.cls,"School: "+r.school,"Grade: "+r.grade,"Score: "+r.score+"/"+r.total,
+  return ["Dictée 2","Name: "+r.name,"Class: "+r.cls,"School: "+r.school,"Grade: "+r.grade,"Score: "+r.score+"/"+r.total,
     "Time: "+r.seconds+"s","Date: "+r.submittedAt].join("\n");
 }
 // >>> Paste your Google Apps Script web-app URL here (see setup steps). <<<
