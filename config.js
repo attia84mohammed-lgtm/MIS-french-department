@@ -1,2 +1,1 @@
-// Paste the Google Apps Script Web app URL between the quotes:
-window.DICTEE_SHEET_URL = "PASTE_WEB_APP_URL_HERE";
+window.DICTEE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzCZq0IMWi3lS9IG8G-gtT18GI-iReY3zDqwzZxykY36xgNR7QqQ7smbh0t7wS2C4NnUg/exec";
