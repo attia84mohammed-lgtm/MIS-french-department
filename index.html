@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
 <meta charset="utf-8">
-  <meta name="google" content="notranslate">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dictée 2</title>
 <style>
@@ -171,10 +171,18 @@ function buildQuestions(grade){
   });
 }
 
-$("startBtn").onclick = () => {
+$("startBtn").onclick = async () => {
   const name=$("name").value.trim(), cls=$("cls").value.trim(), school=$("school").value.trim(), grade=$("grade").value;
   if(!name||!cls||!school||!grade){ $("startErr").textContent="Please fill in your name, class, school and grade."; return; }
-  $("startErr").textContent="";
+  $("startBtn").disabled=true; $("startErr").textContent="Checking…";
+  try{
+    if(/^https:\/\/script\.google\.com\//.test(window.DICTEE_SHEET_URL||"")){
+      const r=await fetch(window.DICTEE_SHEET_URL+"?action=check&name="+encodeURIComponent(name));
+      const j=await r.json();
+      if(j && j.exists){ $("startErr").textContent="This name has already taken the test. Each student can take it only once."; $("startBtn").disabled=false; return; }
+    }
+  }catch(e){}
+  $("startBtn").disabled=false; $("startErr").textContent="";
   S = {name, cls, school, grade:+grade, qs:buildQuestions(+grade), i:0, answers:[], startedAt:Date.now(), replays:0, done:false};
   S.mode = DATA[grade].mode;
   $("start").classList.add("hidden"); $("test").classList.remove("hidden");
