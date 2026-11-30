@@ -53,7 +53,7 @@ textarea{width:100%;font:13px ui-monospace,Menlo,monospace;padding:10px;border:1
 </head>
 <body>
 <div class="wrap">
-  <div class="hero"><small>DÉPARTEMENT FRANÇAIS</small><h1>Dictée 2 - First Semester</h1><p>Listen carefully, then answer. You have 10 minutes.</p></div>
+  <div class="hero"><small>DÉPARTEMENT FRANÇAIS</small><h1>Dictée 2 - First Semester</h1><p>Listen carefully, then answer. You have 15 minutes.</p></div>
 
   <!-- START -->
   <div id="start" class="card">
@@ -62,14 +62,14 @@ textarea{width:100%;font:13px ui-monospace,Menlo,monospace;padding:10px;border:1
     <label for="school">School / Branch</label><input id="school" autocomplete="off" maxlength="80">
     <label for="grade">Grade</label>
     <select id="grade"><option value="">Choose your grade…</option></select>
-    <div class="note">⏱ The test lasts <b>10 minutes</b> and starts as soon as you press Start. Turn your sound on. You can listen to each word as many times as you need.</div>
+    <div class="note">⏱ The test lasts <b>15 minutes</b> and starts as soon as you press Start. Turn your sound on. You can listen to each word as many times as you need.</div>
     <div class="err" id="startErr"></div>
     <button class="primary" id="startBtn">Start the test</button>
   </div>
 
   <!-- TEST -->
   <div id="test" class="hidden">
-    <div class="bar"><span id="qcount"></span><span class="timer" id="timer">10:00</span></div>
+    <div class="bar"><span id="qcount"></span><span class="timer" id="timer">15:00</span></div>
     <div class="prog"><i id="progbar"></i></div>
     <div class="card">
       <p class="q-title" id="qtitle"></p>
@@ -111,7 +111,7 @@ const DATA = {
   7:{mode:"order",items:["Il habite à Paris.","Les parents vont en France.","La terre est ronde.","Moi aussi, j’aime le chocolat.","Nous sommes dans la cour."]},
   8:{mode:"order",items:["Nous commençons notre examen.","Vous avez de la chance.","Il se douche tous les soirs.","Papa lit le journal.","Nous allons au restaurant."]}
 };
-const TOTAL_SECONDS = 10*60;
+const TOTAL_SECONDS = 15*60;
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
